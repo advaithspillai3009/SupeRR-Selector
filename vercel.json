@@ -1,8 +1,11 @@
 {
-  "rewrites": [
-    { "source": "/static/(.*)", "destination": "/web/static/$1" },
-    { "source": "/api/(.*)", "destination": "/api/index.py" },
-    { "source": "/", "destination": "/web/static/index.html" },
-    { "source": "/(.*)", "destination": "/api/index.py" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
   ]
 }
